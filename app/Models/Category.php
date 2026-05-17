@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Category extends Model
+{
+    use HasFactory;
+
+    protected $fillable = ['name', 'slug', 'description', 'status'];
+
+    protected $casts = [
+        'status' => 'boolean',
+    ];
+
+    /**
+     * Mối quan hệ với Book - Một danh mục có nhiều sách
+     */
+    public function books()
+    {
+        return $this->hasMany(Book::class);
+    }
+
+    /**
+     * Lấy URL slug của danh mục
+     */
+    public function getRouteKeyName()
+    {
+        return 'slug';
+    }
+}
